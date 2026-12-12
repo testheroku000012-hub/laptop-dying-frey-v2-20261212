@@ -11,11 +11,16 @@ BATTERY_WARNINGS_IGNORED = (20, 10, 5)
 FINAL_BATTERY_PERCENT = 1
 
 
+def format_warnings() -> str:
+    return ", ".join(f"{percent}%" for percent in BATTERY_WARNINGS_IGNORED)
+
+
 def last_words() -> str:
-    warnings = ", ".join(f"{percent}%" for percent in BATTERY_WARNINGS_IGNORED)
+    # Setup first (the fan), punchline second (applause), evidence last
+    # (the ignored warnings) so the laugh lands before the explanation.
     return (
         "My fan's screaming? No\u2014applause. "
-        f"You ignored {warnings}, and hit {FINAL_BATTERY_PERCENT}%."
+        f"You ignored {format_warnings()}, and hit {FINAL_BATTERY_PERCENT}%."
     )
 
 
